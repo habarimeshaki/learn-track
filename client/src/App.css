@@ -204,3 +204,34 @@
   font-size: 0.85rem;
   color: #555;
 }
+
+
+.summary {
+  color: #888;
+}
+
+.add-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin: 16px 0;
+}
+
+.add-form input,
+.add-form select,
+.add-form button {
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #555;
+}
+
+.delete-btn {
+  margin-top: 12px;
+  background: #7a2b2b;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 10px;
+  cursor: pointer;
+}

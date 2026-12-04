@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Calculator</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: white;
+            /* rgb(15, 15, 20);*/
+            height: 100vh;
+            width: 100vw;
+            /* padding: 20px 30px; */
+            padding: calc(10px + 1.5vw) calc(15px + 1.5vw);
+        }
+
+        main {
+            width: 100%;
+            height: 100%;
+            justify-content: center;
+            align-items: center;
+            justify-items: center;
+            align-content: center;
+        }
+
+        .main {
+            max-width: 600px;
+            padding: calc(20px + 1.5vw) calc(20px + 1.5vw);
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            background-color: rgb(120, 120, 200);
+            box-shadow: 1px 20px 1px rgb(90, 90, 170), 0px 20px 5px rgb(100, 100, 100), 1px 20px 10px black;
+            border-radius: 8px;
+        }
+
+        .main .input {
+            height: auto;
+            width: 100%;
+            position: relative;
+        }
+
+        .main .input .input-components {
+            position: absolute;
+            width: 100%;
+            justify-items: center;
+        }
+
+        .main .input .input-components ul {
+            width: 100%;
+            list-style-type: none;
+            display: flex;
+            justify-content: space-evenly;
+            padding: 4px 0px;
+        }
+
+        .sign-component,
+        .prev-component {
+            background: rgba(80, 80, 140, 0.2);
+            border: 1px solid rgb(80, 80, 140);
+            color: rgb;
+            border-radius: 2px;
+            padding: 0px 2px;
+            width: 40px;
+            height: 20px;
+            text-align: center;
+        }
+
+        .main input {
+            height: 60px;
+            width: 100%;
+            color: rgb(211, 211, 225);
+            text-shadow: 0px 0px 2px rgb(23, 23, 53), 2px 2px 1px rgb(90, 90, 170);
+            border: none;
+            text-align: right;
+            padding: 30px 30px 0px 30px;
+            font-weight: bolder;
+            font-size: 1.1em;
+            outline: none;
+            background-color: transparent;
+            box-shadow: inset 1px 1px 4px black, inset 0px 0px 40px rgb(110, 110, 190), inset 0px 0px 1px white;
+        }
+
+        .main .buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
+            gap: calc(3px + 0.5vw) calc(2px + 0.5vw);
+            margin-top: 8px;
+        }
+
+        .main .buttons button {
+            height: calc(40px + 0.5vw);
+            background-color: rgb(120, 120, 200);
+            border-radius: 8px;
+            box-shadow: 1px 4px 1px rgb(90, 90, 170), 1px 4px 4px black, inset 0px 0px 1.2px white;
+            border: none;
+            font-family: sans-serif;
+            font-weight: bolder;
+            font-size: 1.1em;
+            transition: .1s ease;
+            color: rgb(166, 166, 248);
+            text-shadow: 0px 0px 2px rgb(23, 23, 53), 2px 2px 1px rgb(90, 90, 170);
+        }
+
+        .main .buttons button:active {
+            box-shadow: 1px 2px 1px rgb(90, 90, 170), 1px 2px 1px black, inset 0px 0px 1.2px white, inset 0px 0px 40px rgb(150, 150, 210);
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <div class="main">
+            <div class="input">
+                <div class="input-components">
+                    <ul>
+                        <li title="sign" id="sign" class="sign-component"></li>
+                        <li title="prev number" id="number" class="prev-component"></li>
+                    </ul>
+                </div>
+                <input readonly="readonly" id="input" type="text">
+            </div>
+            <div class="buttons">
+                <button onclick="nbr(1)">1</button>
+                <button onclick="nbr(2)">2</button>
+                <button onclick="nbr(3)">3</button>
+                <button onclick="Clear()">Clear</button>
+                <button onclick="nbr(4)">4</button>
+                <button onclick="nbr(5)">5</button>
+                <button onclick="nbr(6)">6</button>
+                <button onclick="Del()">Del</button>
+                <button onclick="nbr(7)">7</button>
+                <button onclick="nbr(8)">8</button>
+                <button onclick="nbr(9)">9</button>
+                <button onclick="Sqrt()">&radic;</button>
+                <button>Sin</button>
+                <button onclick="nbr(0)">0</button>
+                <button>Cos</button>
+                <button>e<sup>x</sup></button>
+                <button onclick="calc('+')">+</button>
+                <button onclick="calc('-')">-</button>
+                <button onclick="calc('×')">×</button>
+                <button onclick="calc('÷')">÷</button>
+                <button>x<sup>2</sup></button>
+                <button>x<sup>y</sup></button>
+                <button>%</button>
+                <button onclick="equal()">=</button>
+
+            </div>
+        </div>
+    </main>
+</body>
+<script>
+    //console.log("÷" == "&div;")
+    function nbr(v) {
+        document.getElementById("input").value += v;
+    }
+    function calc(v) {
+
+        const prev = document.getElementById("input");
+        if(Number.isFinite(parseInt(prev.value))){
+        //if(!Number.isInteger(prev.value)) return;
+        document.getElementById('sign').innerHTML = v;
+        document.getElementById("number").innerHTML = Number.isFinite(parseInt(prev.value)) ? prev.value : "&infin;";
+        // equal(true);
+        prev.value = "";
+        }else prev.value = "Error";
+    }
+    function Clear() {
+        document.getElementById("number").innerHTML = "";
+
+        document.getElementById("sign").innerHTML = "";
+
+        document.getElementById("input").value = "";
+        Del();
+    }
+    function Del() {
+        const input = document.getElementById("input");
+        if(Number.isFinite(parseInt(input.value))){
+        input.value =input.value.length <= 1 ? 0 : input.value.slice(0, -1);
+        }
+    }
+
+    function equal(isCall = false) {
+        const sign = document.getElementById("sign");
+
+        const prev = document.getElementById("number");
+        const input = document.getElementById("input");
+        //input.value = Number.isFinite(input.value) ? input.value : "&infin;";
+
+        //input.value = eval(( parseInt(prev.innerHTML) == "NaN" ? 0 : parseInt(prev.innerHTML)) + (sign.innerHTML == "×" ? "*" : sign.innerHTML == "÷" ? "/" : sign.innerHTML) + ( parseInt(input.value) == "NaN" ? 0 : parseInt(input.value)));
+        input.value = eval(
+            (Number.isFinite(parseInt(prev.innerHTML)) ? parseInt(prev.innerHTML) : 0) +
+            (
+                (sign.innerHTML == "×") ? "*" :
+                    (sign.innerHTML == "÷") ? "/" :
+                        sign.innerHTML
+            )
+            +
+            (Number.isFinite(parseInt(input.value)) ? parseInt(input.value) : 0)
+        );
+        if (!isCall) {
+            sign.value = "";
+            prev.value = "";
+        }
+    }
+
+    function Sqrt() {
+        const input = document.getElementById("input");
+
+        input.value = Math.round(Math.sqrt(parseInt(input.value)) * 100) / 100;
+    }
+</script>
+
+</html>

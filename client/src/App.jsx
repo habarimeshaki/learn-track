@@ -1,18 +1,37 @@
+import {useState} from "react";
 import SkillCard from './components/SkillCard'
+import AddSkillForm from "./components/AddSkillForm";
 import './App.css'
 
 
-const skills = [
+const initialSkills = [
   { id: 1, name: "JavaScript", hourStudied: 25, level: "Intermediate" },
   { id: 2, name: "React", hourStudied: 10, level: "Beginner" },
-  { id: 3, name: "Node.js", hourStudied: 0, level: "Begginer" },
+  { id: 3, name: "Node.js", hourStudied: 0, level: "Beginner" },
   { id: 4, name: "Git", hourStudied: 5, level: "Beginner" },
   { id: 5, name: "HTML", hourStudied: 55, level: "Intermediate" }
-]
+];
 function App() {
+const [skills, setSkills] = useState(initialSkills);
+
+function addSkill(newSkill){
+  setSkills((prev) => [...prev, { id: Date.now(), ...newSkill}]);
+}
+function deleteSkill(id){
+  setSkills((prev)=> prev.fileter((skill)=>skill.id != id));
+}
+
+const totalHours = skills.reduce((sum, skill)=> sum + skill.hourStudied, 0);
+
 return (
   <main>
     <h1>LearnTrack</h1>
+    <p className="summary">
+      {skills.length} skills &bull; {totalHours} total hours
+    </p>
+
+    <AddSkillForm onAdd={addSkill} />
+    
     <div className="skill-grid">
       {
         skills.map(
@@ -22,6 +41,7 @@ return (
             name = {skill.name}
             hoursStudied={skill.hourStudied}
             level={skill.level}
+            onDelete={() => deleteSkill(skill.id)}
             />
           )
         )

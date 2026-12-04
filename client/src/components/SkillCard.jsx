@@ -4,6 +4,7 @@ function SkillCard({ name, hoursStudied, level }) {
             <h3>{name}</h3>
             <p>Hours Studied: {hoursStudied}</p>
             <span className="level">{hoursStudied >= 50 ? "Mastered" : level}</span>
+            <button className="delete-btn">Delete</button>
         </div>
     )
 }

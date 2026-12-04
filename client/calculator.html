@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Calculator</title>
+    <style>
+    
+    </style>
+    <link rel="stylesheet" href="ccalculator.css">
+</head>
+<body>
+    <main>
+        <div class="main">
+            <input id="input" type="text">
+            <div class="buttons">
+                <button onclick="nbr(1)">1</button>
+                <button onclick="nbr(2)">2</button>
+                <button onclick="nbr(3)">3</button>
+                <button>Clear</button>
+                <button onclick="nbr(4)">4</button>
+                <button onclick="nbr(5)">5</button>
+                <button onclick="nbr(6)">6</button>
+                <button>Del</button>
+                <button onclick="nbr(7)">7</button>
+                <button onclick="nbr(8)">8</button>
+                <button onclick="nbr(9)">9</button>
+                <button>&radic;</button>
+                <button>Sin</button>
+                <button onclick="nbr(0)">0</button>
+                <button>Cos</button>
+                <button>e<sup>x</sup></button>
+                <button>+</button>
+                <button>-</button>
+                <button>×</button>
+                <button>÷</button>
+                <button>x<sup>2</sup></button>
+                <button>x<sup>y</sup></button>
+                <button>%</button>
+                <button>=</button>
+
+            </div>
+        </div>
+    </main>
+</body>
+<script>
+    function nbr(v){
+        document.getElementById("input").value += v;
+    }
+</script>
+</html>
