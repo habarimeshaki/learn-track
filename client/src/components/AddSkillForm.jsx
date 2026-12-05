@@ -12,8 +12,8 @@ function AddSkillForm({onAdd}){
 
         onAdd({
             name: name.trim(),
-            hoursStudied: Number(hours) || 0,
-            level,
+            hourStudied: Number(hours) || 0,
+            level: level
         });
         setName("");
         setHours("");
@@ -21,7 +21,7 @@ function AddSkillForm({onAdd}){
     }
 
     return (
-        <from className="add-form" onSubmit={handleSubmit}>
+        <form className="add-form" onSubmit={handleSubmit}>
             <input value={name} onChange={(e)=>setName(e.target.value)} placeholder="Skill name" />
             <input type="number" min="0" value={hours} onChange={(e)=>setHours(e.target.value)} placeholder="Hours" />
             <select value={level} onChange={(e)=>setLevel(e.target.value)}>
@@ -30,7 +30,7 @@ function AddSkillForm({onAdd}){
                 <option>Advanced</option>
             </select>
             <button type="submit">Add skill</button>
-        </from>
+        </form>
     );
 }
 export default AddSkillForm;

@@ -1,6 +1,10 @@
 import {useState} from "react";
-import SkillCard from './components/SkillCard'
-import AddSkillForm from "./components/AddSkillForm";
+import { Routes, Route } from "react-router-dom";
+import Navbar from "./components/Navbar"
+import Dashboard from "./pages/Dashboard";
+import Skills from "./pages/Skills" 
+import SkillDetails from "./pages/SkillDetails";
+
 import './App.css'
 
 
@@ -15,22 +19,33 @@ function App() {
 const [skills, setSkills] = useState(initialSkills);
 
 function addSkill(newSkill){
+  
   setSkills((prev) => [...prev, { id: Date.now(), ...newSkill}]);
 }
 function deleteSkill(id){
-  setSkills((prev)=> prev.fileter((skill)=>skill.id != id));
+  setSkills((prev)=> prev.filter((skill)=>skill.id != id));
 }
 
-const totalHours = skills.reduce((sum, skill)=> sum + skill.hourStudied, 0);
+// const totalHours = skills.reduce((sum, skill)=> sum + skill.hourStudied, 0);
 
 return (
+  <>
+  <Navbar />
   <main>
-    <h1>LearnTrack</h1>
+    <Routes>
+      <Route path="/" element={<Dashboard skills={skills} />} />
+      <Route path="/skills" element={
+       <Skills skills={skills} onAdd={addSkill} onDelete={deleteSkill} />
+      }/>
+      <Route path="/skills/:id" element={<SkillDetails skills={skills} />} />
+      <Route path="*" element={<p> Page Not Found!</p>} />
+    </Routes>
+    {/* <h1>LearnTrack</h1>
     <p className="summary">
       {skills.length} skills &bull; {totalHours} total hours
     </p>
 
-    <AddSkillForm onAdd={addSkill} />
+    <AddSkillForm onAdd={addSkill} /> 
     
     <div className="skill-grid">
       {
@@ -46,8 +61,9 @@ return (
           )
         )
       }
-    </div>
+    </div> */}
   </main>
+  </>
 )
 }
 
